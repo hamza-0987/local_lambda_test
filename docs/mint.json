@@ -1,0 +1,35 @@
+{
+  "name": "LocalStack Lambda Guide",
+  "logo": {
+    "light": "https://www.svgrepo.com/show/395428/docs.svg",
+    "dark": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Google_Docs_logo_%282014-2020%29.svg/1481px-Google_Docs_logo_%282014-2020%29.svg.png"
+  },
+  "favicon": "/favicon.png",
+  "colors": {
+    "primary": "#0F172A",
+    "light": "#38BDF8",
+    "dark": "#0EA5E9"
+  },
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "introduction",
+        "prerequisites"
+      ]
+    },
+    {
+      "group": "Setup",
+      "pages": [
+        "environment-setup",
+        "lambda-deployment"
+      ]
+    },
+    {
+      "group": "Testing",
+      "pages": [
+        "testing-and-verification"
+      ]
+    }
+  ]
+}

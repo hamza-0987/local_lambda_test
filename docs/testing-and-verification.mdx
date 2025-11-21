@@ -1,0 +1,74 @@
+---
+title: "Testing & Verification"
+description: "Invoking and testing your Lambda function"
+---
+
+## 7️⃣ Invoke Lambda
+
+Invoke the function manually and save the response to a file:
+
+```bash
+awslocal lambda invoke \
+    --function-name my-local-lambda \
+    response.json
+```
+
+### Check Output
+
+View the content of `response.json`:
+
+```bash
+cat response.json
+```
+
+**Expected Output:**
+
+```json
+{"statusCode":200,"body":"Hello from LocalStack Lambda!"}
+```
+
+---
+
+## 8️⃣ List Functions (Optional)
+
+To confirm your Lambda was created successfully:
+
+```bash
+awslocal lambda list-functions
+```
+
+---
+
+## 9️⃣ Test Lambda with Event JSON
+
+Create a custom event file named `event.json`:
+
+```json event.json
+{
+  "name": "Hamza",
+  "task": "Test Lambda"
+}
+```
+
+### Invoke with Event
+
+Invoke the Lambda passing the event file:
+
+```bash
+awslocal lambda invoke \
+    --function-name my-local-lambda \
+    --payload file://event.json \
+    response.json
+```
+
+### Check Output
+
+```bash
+cat response.json
+```
+
+**Expected Output:**
+
+```json
+{"statusCode":200,"body":"Hello from LocalStack Lambda!"}
+```

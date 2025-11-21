@@ -1,0 +1,72 @@
+---
+title: "Environment Setup"
+description: "Setting up Docker and LocalStack"
+---
+
+## 2️⃣ Docker Setup
+
+First, check if the Docker service is running:
+
+```bash
+sudo systemctl status docker
+```
+
+> [!NOTE]
+> Ensure the output shows **Active: active (running)**.
+
+### Add User to Docker Group
+
+To run Docker commands without `sudo`:
+
+```bash
+sudo usermod -aG docker $USER
+```
+
+Close your terminal and reopen it, or run:
+
+```bash
+newgrp docker
+```
+
+### Test Docker Access
+
+Verify that you can run Docker commands:
+
+```bash
+docker ps
+```
+
+Output should show a list of running containers (an empty list is fine) without a "permission denied" error.
+
+---
+
+## 3️⃣ Install LocalStack
+
+Install LocalStack and the AWS CLI wrapper for LocalStack (`awslocal`) using pip:
+
+```bash
+pip install localstack awscli-local
+```
+
+### Verify Installation
+
+Check the installed versions:
+
+```bash
+localstack --version
+awslocal --version
+```
+
+---
+
+## 4️⃣ Start LocalStack
+
+Run LocalStack in detached mode:
+
+```bash
+localstack start -d
+```
+
+LocalStack spins up Docker containers simulating AWS services (Lambda, S3, API Gateway, etc.).
+
+- **Default endpoint:** `http://localhost:4566`

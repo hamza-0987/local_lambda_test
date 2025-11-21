@@ -1,0 +1,43 @@
+---
+title: "Lambda Deployment"
+description: "Creating and deploying your Lambda function"
+---
+
+## 5️⃣ Prepare Lambda Function
+
+Create a simple Lambda function file named `lambda_function.py`:
+
+```python lambda_function.py
+def lambda_handler(event, context):
+    print("Event received:", event)
+    return {
+        "statusCode": 200,
+        "body": "Hello from LocalStack Lambda!"
+    }
+```
+
+### Zip the Function
+
+AWS Lambda requires the function code to be zipped:
+
+```bash
+zip function.zip lambda_function.py
+```
+
+---
+
+## 6️⃣ Create Lambda on LocalStack
+
+Use `awslocal` to create the function. `awslocal` automatically points to LocalStack (`localhost:4566`).
+
+```bash
+awslocal lambda create-function \
+    --function-name my-local-lambda \
+    --runtime python3.11 \
+    --handler lambda_function.lambda_handler \
+    --zip-file fileb://function.zip \
+    --role arn:aws:iam::000000000000:role/lambda-role
+```
+
+> [!TIP]
+> The role ARN is a dummy value, but it is required by the Lambda specification.
